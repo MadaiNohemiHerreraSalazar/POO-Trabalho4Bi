@@ -46,8 +46,6 @@ public class TodoApiController {
 
     /**
      * 1) POST /api/todos -> status 201 (Created) + tarefa cadastrada.
-     * @RequestBody transforma o JSON recebido em TodoCreateDTO.
-     * O cabeçalho Location indica o endereço da nova tarefa.
      */
     @PostMapping
     public ResponseEntity<TodoResponseDTO> criar(@RequestBody TodoCreateDTO dados) {
@@ -69,9 +67,6 @@ public class TodoApiController {
 
     /**
      * 3) PATCH /api/todos/{id}/conclusao -> status 200 + tarefa atualizada.
-     * PATCH = alteração parcial (só finishedAt).
-     * O JSON vira TodoFinishDTO; a resposta é TodoResponseDTO, que já
-     * mostra o finishedAt registrado.
      */
     @PatchMapping("/{id}/conclusao")
     public ResponseEntity<TodoResponseDTO> concluir(@PathVariable Long id,

@@ -34,9 +34,6 @@ public class TodoService {
 
     /**
      * 1) Inserir tarefa.
-     * Regras: o ID e gerado pelo banco (@GeneratedValue), a data de criacao
-     * e definida no construtor de Todo e finishedAt comeca null (pendente).
-     * Aqui so copiamos o que veio do cliente: titulo e prazo.
      */
     public TodoResponseDTO criar(TodoCreateDTO dados) {
         Todo todo = new Todo(); // createdAt = agora; finishedAt = null
@@ -54,8 +51,6 @@ public class TodoService {
 
     /**
      * 3) Informar conclusion.
-     * Busca a tarefa existente e altera SOMENTE finishedAt; título, prazo
-     * e data de criação permanecem como estavam.
      */
     public TodoResponseDTO concluir(Long id, TodoFinishDTO dados) {
         Todo todo = repository.findById(id).orElseThrow();
