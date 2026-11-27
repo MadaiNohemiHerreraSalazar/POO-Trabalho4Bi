@@ -3,6 +3,8 @@ package br.edu.ifpr.todolistif.service;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.data.domain.Page;       // NOVO: representa uma página de resultados
+import org.springframework.data.domain.Pageable;   // NOVO: guarda page, size e sort
 import org.springframework.stereotype.Service;
 
 import br.edu.ifpr.todolistif.dto.TodoCreateDTO;
@@ -27,9 +29,17 @@ public class TodoService {
         this.repository = repository;
     }
 
-    // Lista todas as tarefas.
-    public List<TodoResponseDTO> listar() {
-        return converter(repository.findAll());
+    /**
+     * Lista as tarefas de forma PAGINADA e ORDENADA.
+     *
+     * O Pageable (page, size, sort) chega pronto do Controller.
+     * O JpaRepository já tem findAll(Pageable): o banco só devolve a
+     * página pedida e também conta o total de registros.
+     * Page.map(...) converte cada Todo em TodoResponseDTO sem perder os
+     * metadados (total de páginas, total de elementos etc.).
+     */
+    public Page<TodoResponseDTO> listar(Pageable pageable) {
+        return repository.findAll(pageable).map(TodoResponseDTO::new);
     }
 
     /**
@@ -50,7 +60,13 @@ public class TodoService {
     }
 
     /**
+<<<<<<< HEAD
      * 3) Informar conclusion.
+=======
+     * 3) Informar conclusão.
+     * Busca a tarefa existente e altera SOMENTE finishedAt; título, prazo
+     * e data de criação permanecem como estavam.
+>>>>>>> 47f59eb (Trabalhando no projeto todolistif-api)
      */
     public TodoResponseDTO concluir(Long id, TodoFinishDTO dados) {
         Todo todo = repository.findById(id).orElseThrow();
@@ -71,7 +87,7 @@ public class TodoService {
     }
 
     // Método auxiliar: transforma List<Todo> em List<TodoResponseDTO>.
-    // Se a lista de entrada for vazia, la salida también es: []
+    // Se a lista de entrada for vazia, a saída também é: []
     private List<TodoResponseDTO> converter(List<Todo> tarefas) {
         List<TodoResponseDTO> resposta = new ArrayList<>();
         for (Todo tarefa : tarefas) {

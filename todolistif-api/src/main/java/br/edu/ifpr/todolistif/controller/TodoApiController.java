@@ -3,6 +3,8 @@ package br.edu.ifpr.todolistif.controller;
 import java.net.URI;
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;      // NOVO: guarda page, size e sort
+import org.springframework.data.web.PagedModel;       // NOVO: JSON estável da página
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,10 +40,19 @@ public class TodoApiController {
         this.service = service;
     }
 
-    // GET /api/todos -> lista todas (200)
+    /**
+     * GET /api/todos?page=0&size=5&sort=deadLine,asc -> 200 + página de tarefas.
+     *
+     * O Spring MVC cria o Pageable sozinho a partir dos parâmetros da URL.
+     * Sem parâmetros: page=0, size=20, sem ordenação.
+     *
+     * PagedModel gera um JSON estável com "content" (as tarefas da página)
+     * e "page" (size, number, totalElements, totalPages). Devolver a Page
+     * direto não é recomendado, porque o JSON dela pode mudar entre versões.
+     */
     @GetMapping
-    public List<TodoResponseDTO> listar() {
-        return service.listar();
+    public PagedModel<TodoResponseDTO> listar(Pageable pageable) {
+        return new PagedModel<>(service.listar(pageable));
     }
 
     /**
